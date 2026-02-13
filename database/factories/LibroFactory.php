@@ -22,7 +22,7 @@ class LibroFactory extends Factory
         $generos = ['Ficción', 'No Ficción', 'Ciencia Ficción', 'Fantasía', 'Misterio', 'Romance', 'Terror', 'Historia', 'Biografía', 'Autoayuda', 'Técnico', 'Educativo'];
         $editoriales = ['Planeta', 'Alfaguara', 'Anagrama', 'Penguin Random House', 'Salamandra', 'Tusquets', 'Debolsillo', 'Océano', 'Paidós', 'Crítica'];
         $idiomas = ['Español', 'Inglés', 'Francés', 'Alemán', 'Italiano'];
-        
+
         return [
             'nombre' => fake()->sentence(rand(2, 4)),
             'isbn' => fake()->isbn13(),

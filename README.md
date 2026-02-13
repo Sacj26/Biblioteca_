@@ -1,59 +1,274 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Biblioteca - Gestor de Libros
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema para gestionar una colección de libros. Creado con Laravel 12, Tailwind CSS y Vite.
 
-## About Laravel
+## Requisitos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2 o mayor
+- Composer
+- Node.js 18+
+- MySQL o SQLite
+- Git
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Verifica que los tengas instalados:
+```bash
+php -v
+composer -v
+node -v
+npm -v
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Instalación
 
-## Learning Laravel
+### 1. Clona el repositorio
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+git clone https://github.com/Sacj26/Biblioteca_.git
+cd Biblioteca_
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Instala las dependencias PHP
 
-## Laravel Sponsors
+```bash
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Si da problemas de timeout:
+```bash
+composer install --no-interaction
+```
 
-### Premium Partners
+### 3. Instala las dependencias Node
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+npm install
+```
 
-## Contributing
+### 4. Copia el archivo de configuración
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+copy .env.example .env
+```
 
-## Code of Conduct
+Abre `.env` y configura la base de datos:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Opción 1 - MySQL:**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=biblioteca
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+**Opción 2 - SQLite (más simple):**
+```env
+DB_CONNECTION=sqlite
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Genera la clave de la aplicación
 
-## License
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. Crea la base de datos
+
+**Si usas MySQL:**
+```bash
+mysql -u root -e "CREATE DATABASE biblioteca;"
+```
+
+**Si usas SQLite:**
+No necesitas hacer nada, Laravel la crea automáticamente.
+
+### 7. Ejecuta las migraciones
+
+```bash
+php artisan migrate
+```
+
+### 8. Carga datos de prueba (opcional)
+
+Crea 100 libros automáticamente:
+```bash
+php artisan db:seed --class=LibroSeeder
+```
+
+### 9. Compila los assets
+
+```bash
+npm run build
+```
+
+Para desarrollo con auto-recarga:
+```bash
+npm run dev
+```
+
+### 10. Inicia el servidor
+
+```bash
+php artisan serve
+```
+
+Abre http://localhost:8000
+
+## Uso
+
+- Listado de libros y búsqueda: http://localhost:8000
+- Crear libro: http://localhost:8000/libros/crear
+- Ver detalles: Haz clic en cualquier libro
+- Editar: Desde la página de detalles
+- Eliminar: Botón para borrar individual o todos de una vez
+
+La búsqueda funciona por nombre, autor, ISBN, editorial, género y descripción.
+
+## Instalación rápida
+
+Si prefieres todo de una vez sin pasos intermedios:
+
+```bash
+composer setup
+```
+
+Luego:
+```bash
+php artisan serve
+npm run dev
+```
+
+## Soluciona problemas
+
+### PDOException: SQLSTATE[HY000]
+
+La base de datos no existe o tiene credenciales incorrectas. Verifica `.env`:
+
+```bash
+php artisan migrate:reset
+php artisan migrate --force
+```
+
+### Error 1071 - Specified key was too long
+
+Pasa con MySQL antiguo en Windows. Edita `database/migrations/2026_02_12_172153_add_complete_fields_to_libro_table.php`:
+
+Cambia `$table->string('isbn', 13)` por `$table->string('isbn', 30)`
+
+Luego:
+```bash
+php artisan migrate:reset
+php artisan migrate
+```
+
+### CSS/JS no cargan - Vite manifest not found
+
+Compila los assets:
+```bash
+npm run build
+```
+
+O para desarrollo:
+```bash
+npm run dev
+```
+
+### Class not found
+
+Actualiza el autoloader:
+```bash
+composer dump-autoload
+php artisan migrate:fresh
+```
+
+### Permisos denegados (Linux/Mac)
+
+```bash
+chmod -R 775 storage bootstrap/cache
+chmod -R 775 database
+```
+
+## Comandos útiles
+
+Resetear la base de datos y cargar datos de prueba:
+```bash
+php artisan migrate:fresh --seed
+```
+
+Ver todas las rutas:
+```bash
+php artisan route:list
+```
+
+Limpiar caché:
+```bash
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+```
+
+Consola interactiva:
+```bash
+php artisan tinker
+```
+
+Dentro de tinker puedes usar:
+```php
+App\Models\libro::count()
+App\Models\libro::first()
+```
+
+Ejecutar tests:
+```bash
+php artisan test
+```
+
+## Estructura del proyecto
+
+```
+Biblioteca_/
+├── app/
+│   ├── Models/libro.php
+│   └── Http/Controllers/libro_controller.php
+├── database/
+│   ├── migrations/
+│   ├── seeders/LibroSeeder.php
+│   └── factories/LibroFactory.php
+├── resources/
+│   ├── views/libros/
+│   │   ├── leer.blade.php
+│   │   ├── crear.blade.php
+│   │   ├── actualizar.blade.php
+│   │   └── detalles.blade.php
+│   ├── css/app.css
+│   └── js/app.js
+├── routes/web.php
+├── .env
+├── composer.json
+└── package.json
+```
+
+## Producción
+
+Antes de poner en producción:
+
+```bash
+# Cambiar en .env
+APP_DEBUG=false
+APP_ENV=production
+
+# Generar nueva clave
+php artisan key:generate
+
+# Compilar
+composer install --optimize-autoloader --no-dev
+npm run build
+
+# Cache
+php artisan config:cache
+```
+
+## Licencia
+
+MIT
